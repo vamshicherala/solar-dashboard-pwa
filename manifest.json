@@ -1,0 +1,25 @@
+{
+  "name": "SundayGrids Solar Earnings",
+  "short_name": "Solar Tracker",
+  "description": "Digital Solar Portfolio & TSSPDCL Bill Credit Tracker (Mensa•49 & Parker•110)",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#090B10",
+  "theme_color": "#090B10",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
