@@ -526,7 +526,7 @@ function initGoogleSignIn(clientId) {
 function setupAuth() {
   const errEl = document.getElementById('auth-error');
   const showErr = (m) => { errEl.textContent = m; errEl.classList.remove('hidden'); };
-  const setupBox = document.getElementById('google-client-setup');
+  const emailForm = document.getElementById('form-google-email');
 
   const clientId = getGoogleClientId();
   if (clientId) initGoogleSignIn(clientId);
@@ -538,20 +538,21 @@ function setupAuth() {
       if (window.google && window.google.accounts && window.google.accounts.id) {
         window.google.accounts.id.prompt();
       }
-    } else {
-      setupBox.classList.toggle('hidden');
+    } else if (emailForm) {
+      emailForm.classList.toggle('hidden');
     }
   });
 
-  document.getElementById('btn-save-google-id').addEventListener('click', () => {
-    const val = document.getElementById('inp-google-client-id').value.trim();
-    if (!val) { showErr('Please enter a valid Google OAuth Client ID.'); return; }
-    errEl.classList.add('hidden');
-    try { localStorage.setItem('sg_google_client_id_v1', val); } catch (e) {}
-    setupBox.classList.add('hidden');
-    initGoogleSignIn(val);
-    showToast('Google Sign-In configured!');
-  });
+  if (emailForm) {
+    emailForm.addEventListener('submit', e => {
+      e.preventDefault();
+      errEl.classList.add('hidden');
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      const name = document.getElementById('login-name').value.trim();
+      if (!email) { showErr('Please enter your Google email.'); return; }
+      loginWithGoogleProfile(name, email);
+    });
+  }
 
   document.getElementById('btn-demo-login').addEventListener('click', () => {
     enterDashboard(DEMO_PORTFOLIO);

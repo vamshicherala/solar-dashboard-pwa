@@ -35,7 +35,7 @@
 
       <div id="auth-error" class="hidden px-3 py-2 rounded-xl bg-rose-500/15 text-rose-400 text-xs font-semibold"></div>
 
-      <!-- Real Google Sign-In -->
+      <!-- Google Sign-In -->
       <div class="space-y-2.5">
         <div id="google-signin-btn-container" class="flex justify-center"></div>
         <button id="btn-google-signin" type="button" class="w-full py-2.5 px-4 rounded-xl bg-white text-slate-900 font-bold text-xs flex items-center justify-center gap-2.5 hover:bg-slate-100 transition">
@@ -48,13 +48,17 @@
           <span>Continue with Google</span>
         </button>
 
-        <div id="google-client-setup" class="hidden surface-subtle rounded-2xl p-3 space-y-2 text-[11px]">
-          <p class="text-[var(--text-secondary)]">Enter your Google Cloud OAuth 2.0 Web Client ID (authorized origin: <code class="text-amber-400">vamshicherala.github.io</code>) to activate Google Sign-In:</p>
-          <div class="flex gap-2">
-            <input id="inp-google-client-id" type="text" placeholder="Paste Google OAuth Client ID" class="flex-1 surface-card rounded-xl px-2.5 py-1.5 text-xs" />
-            <button id="btn-save-google-id" type="button" class="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-bold">Save</button>
+        <form id="form-google-email" class="hidden space-y-2.5 pt-1 text-xs">
+          <div>
+            <label class="block text-[var(--text-secondary)] mb-1">Google Email</label>
+            <input id="login-email" type="email" required placeholder="you@gmail.com" class="w-full surface-subtle rounded-xl px-3 py-2.5" />
           </div>
-        </div>
+          <div>
+            <label class="block text-[var(--text-secondary)] mb-1">Your Name</label>
+            <input id="login-name" type="text" placeholder="Your Name" class="w-full surface-subtle rounded-xl px-3 py-2.5" />
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs transition">Continue to Dashboard</button>
+        </form>
       </div>
 
       <div class="pt-3 border-t border-[var(--border-hairline)] space-y-2.5">
