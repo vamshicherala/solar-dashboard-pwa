@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Solar Tracker — SundayGrids Portfolio</title>
+  <title>Solar Tracker — Digital Solar Portfolio</title>
   <meta name="theme-color" content="#090B10" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -15,393 +15,379 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css" />
 </head>
-<body class="min-h-screen flex flex-col pb-24 md:pb-8 relative">
+<body class="min-h-screen flex flex-col relative">
   <div class="ambient-glow"></div>
 
-  <header class="sticky top-0 z-30 border-b border-[var(--border-hairline)] backdrop-blur-xl bg-[var(--bg-canvas)]/85">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-500/20 shrink-0">
-          <svg class="w-5 h-5 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+  <!-- ==================== AUTHENTICATION SCREEN ==================== -->
+  <section id="auth-screen" class="relative z-20 flex-1 flex items-center justify-center p-4">
+    <div class="surface-card rounded-3xl max-w-md w-full p-6 space-y-5">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 via-amber-500 to-orange-600 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" />
           </svg>
         </div>
-        <div class="truncate">
-          <div class="flex items-center gap-2">
-            <span class="text-sm sm:text-base font-extrabold tracking-tight truncate">Solar Tracker</span>
-            <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> 666 W
-            </span>
-          </div>
-          <p class="text-[11px] text-[var(--text-secondary)] truncate">Vamshi Krishna • TSSPDCL • Nov 27, 2026</p>
+        <div>
+          <h1 class="text-xl font-extrabold tracking-tight">Solar Tracker</h1>
+          <p class="text-xs text-[var(--text-secondary)]">Sign in to load or create your session portfolio</p>
         </div>
       </div>
 
-      <nav class="hidden md:flex items-center gap-1 p-1 rounded-2xl surface-subtle">
-        <button data-tab="overview" class="nav-pill active px-3.5 py-1.5 rounded-xl text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition">Overview</button>
-        <button data-tab="bills" class="nav-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition">Bills & Credits</button>
-        <button data-tab="forecast" class="nav-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition">15-Yr Simulator</button>
-        <button data-tab="contracts" class="nav-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition">Contracts</button>
-      </nav>
+      <!-- Auth Tabs -->
+      <div class="grid grid-cols-2 gap-1 p-1 rounded-2xl surface-subtle">
+        <button id="auth-tab-login" class="nav-pill active py-2 rounded-xl text-xs font-bold transition">Sign In</button>
+        <button id="auth-tab-signup" class="nav-pill py-2 rounded-xl text-xs font-bold text-[var(--text-secondary)] transition">Create Account</button>
+      </div>
 
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="btn-pwa-install" class="hidden px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 hover:bg-emerald-400 transition">Install</button>
-        <button id="btn-theme-toggle" title="Toggle Light/Dark Mode" class="w-9 h-9 rounded-xl surface-subtle flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition">
-          <svg id="icon-sun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"/></svg>
-          <svg id="icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"/></svg>
+      <div id="auth-error" class="hidden px-3 py-2 rounded-xl bg-rose-500/15 text-rose-400 text-xs font-semibold"></div>
+
+      <!-- Login Form -->
+      <form id="form-login" class="space-y-3 text-xs">
+        <div>
+          <label class="block text-[var(--text-secondary)] mb-1">Email Address</label>
+          <input id="login-email" type="email" required placeholder="you@example.com" class="w-full surface-subtle rounded-xl px-3 py-2.5" />
+        </div>
+        <div>
+          <label class="block text-[var(--text-secondary)] mb-1">Password</label>
+          <input id="login-password" type="password" required placeholder="Enter password" class="w-full surface-subtle rounded-xl px-3 py-2.5" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs transition">Sign In to Session</button>
+      </form>
+
+      <!-- Signup Form -->
+      <form id="form-signup" class="space-y-3 text-xs hidden">
+        <div>
+          <label class="block text-[var(--text-secondary)] mb-1">Full Name</label>
+          <input id="signup-name" type="text" required placeholder="Your Name" class="w-full surface-subtle rounded-xl px-3 py-2.5" />
+        </div>
+        <div>
+          <label class="block text-[var(--text-secondary)] mb-1">Email Address</label>
+          <input id="signup-email" type="email" required placeholder="you@example.com" class="w-full surface-subtle rounded-xl px-3 py-2.5" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[var(--text-secondary)] mb-1">Password</label>
+            <input id="signup-password" type="password" minlength="4" required placeholder="Min 4 chars" class="w-full surface-subtle rounded-xl px-3 py-2.5" />
+          </div>
+          <div>
+            <label class="block text-[var(--text-secondary)] mb-1">Utility / DISCOM</label>
+            <input id="signup-utility" type="text" value="TSSPDCL" required class="w-full surface-subtle rounded-xl px-3 py-2.5" />
+          </div>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs transition">Create Account & Session data.js</button>
+      </form>
+
+      <div class="pt-3 border-t border-[var(--border-hairline)] space-y-2.5">
+        <button id="btn-demo-login" class="w-full py-2.5 rounded-xl surface-subtle text-xs font-semibold hover:border-amber-500/40 transition">
+          Continue with Demo Account
         </button>
+        <label class="w-full py-2 rounded-xl surface-subtle text-[11px] text-[var(--text-secondary)] flex items-center justify-center gap-2 cursor-pointer">
+          <span>Or import existing data.js / JSON into session</span>
+          <input id="auth-import-file" type="file" accept=".js,.json" class="hidden" />
+        </label>
       </div>
     </div>
-  </header>
+  </section>
 
-  <main class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 space-y-5">
-    <section id="view-overview" class="space-y-5">
-      <div class="flex items-center gap-2 overflow-x-auto pb-1">
-        <button id="projFilter-all" data-proj="all" class="filter-chip active px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[var(--border-hairline)] surface-subtle whitespace-nowrap transition">All Assets (666 W)</button>
-        <button id="projFilter-mensa" data-proj="mensa" class="filter-chip px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[var(--border-hairline)] surface-subtle text-[var(--text-secondary)] whitespace-nowrap transition">Mensa•49 (247 W)</button>
-        <button id="projFilter-parker" data-proj="parker" class="filter-chip px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[var(--border-hairline)] surface-subtle text-[var(--text-secondary)] whitespace-nowrap transition">Parker•110 (419 W)</button>
+  <!-- ==================== MAIN APP SHELL ==================== -->
+  <div id="app-shell" class="hidden flex-1 flex flex-col">
+    <header class="sticky top-0 z-30 border-b border-[var(--border-hairline)] backdrop-blur-xl bg-[var(--bg-canvas)]/85">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-orange-600 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" />
+            </svg>
+          </div>
+          <div class="truncate">
+            <div class="flex items-center gap-2">
+              <span class="text-sm sm:text-base font-extrabold tracking-tight truncate">Solar Tracker</span>
+              <span id="hdr-capacity-pill" class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">0 W</span>
+            </div>
+            <p id="hdr-user-subtitle" class="text-[11px] text-[var(--text-secondary)] truncate">Session Active</p>
+          </div>
+        </div>
+
+        <nav class="hidden md:flex items-center gap-1 p-1 rounded-2xl surface-subtle">
+          <button data-tab="overview" class="nav-pill active px-3.5 py-1.5 rounded-xl text-xs font-semibold text-[var(--text-secondary)] transition">Overview</button>
+          <button data-tab="bills" class="nav-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold text-[var(--text-secondary)] transition">Bills & Credits</button>
+          <button data-tab="forecast" class="nav-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold text-[var(--text-secondary)] transition">15-Yr Simulator</button>
+          <button data-tab="contracts" class="nav-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold text-[var(--text-secondary)] transition">Session & Docs</button>
+        </nav>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="btn-export-datajs" title="Download Session data.js" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/25 hover:bg-amber-500/20 transition">Export data.js</button>
+          <button id="btn-pwa-install" class="hidden px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-emerald-500 text-slate-950 transition">Install</button>
+          <button id="btn-theme-toggle" title="Toggle Theme" class="w-9 h-9 rounded-xl surface-subtle flex items-center justify-center text-[var(--text-secondary)] transition">
+            <svg id="icon-sun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"/></svg>
+            <svg id="icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"/></svg>
+          </button>
+          <button id="btn-logout" class="px-2.5 py-1.5 rounded-xl surface-subtle text-[11px] font-semibold text-rose-400 transition">Sign Out</button>
+        </div>
       </div>
+    </header>
 
-      <div class="surface-card rounded-3xl p-5 sm:p-6 relative overflow-hidden">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div class="lg:col-span-7 space-y-4">
+    <main class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 space-y-5">
+      <!-- ==================== TAB 1: OVERVIEW ==================== -->
+      <section id="view-overview" class="space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div id="overview-filter-bar" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+          <button id="btn-open-add-project" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-500 text-slate-950 transition">+ Add Solar Project</button>
+        </div>
+
+        <!-- Empty State Banner for New Users -->
+        <div id="empty-portfolio-banner" class="hidden surface-card rounded-3xl p-6 text-center space-y-3">
+          <div class="text-lg font-bold">Welcome to your Solar Session!</div>
+          <p class="text-xs text-[var(--text-secondary)] max-w-md mx-auto">Your session <code class="text-amber-400">data.js</code> is initialized and empty. Add your first solar reservation or import an existing <code class="text-amber-400">data.js</code> / JSON file to populate your dashboard.</p>
+          <div class="flex justify-center gap-2 pt-1">
+            <button id="btn-empty-add-proj" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-bold">+ Add First Project</button>
+            <label class="px-4 py-2 rounded-xl surface-subtle text-xs font-semibold cursor-pointer">Import data.js / JSON<input id="empty-import-file" type="file" accept=".js,.json" class="hidden" /></label>
+          </div>
+        </div>
+
+        <div class="surface-card rounded-3xl p-5 sm:p-6 relative overflow-hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/25" id="kpi-cap-share">0 Projects</span>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/25" id="kpi-xirr-badge">11.50% Target XIRR</span>
+              </div>
+              <div>
+                <div class="text-xs font-medium text-[var(--text-secondary)] uppercase tracking-wider">Total Capital Deployed</div>
+                <div class="flex items-baseline gap-3 mt-1">
+                  <span class="text-3xl sm:text-4xl font-extrabold tracking-tight" id="kpi-invested">₹0.00</span>
+                  <span class="text-sm font-bold text-amber-400" id="kpi-capacity">0 W</span>
+                </div>
+                <p class="text-xs text-[var(--text-secondary)] mt-1" id="kpi-invested-sub">Net Principal: ₹0.00</p>
+              </div>
+              <div id="capacity-split-container" class="space-y-1.5 pt-1"></div>
+            </div>
+
+            <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+              <div class="surface-subtle rounded-2xl p-4">
+                <div class="text-[11px] text-[var(--text-secondary)] font-medium">Credits Redeemed</div>
+                <div class="text-xl sm:text-2xl font-extrabold text-emerald-400 mt-1" id="kpi-redeemed">₹0.00</div>
+                <div class="text-[11px] text-[var(--text-secondary)] mt-1" id="kpi-redeemed-sub">0 bills</div>
+              </div>
+              <div class="surface-subtle rounded-2xl p-4">
+                <div class="text-[11px] text-[var(--text-secondary)] font-medium">Est. Yr-1 Credits</div>
+                <div class="text-xl sm:text-2xl font-extrabold text-amber-400 mt-1" id="kpi-yr1-credits">₹0.00</div>
+                <div class="text-[11px] text-[var(--text-secondary)] mt-1" id="kpi-yr1-units">0 kWh/yr</div>
+              </div>
+              <div class="surface-subtle rounded-2xl p-4">
+                <div class="text-[11px] text-[var(--text-secondary)] font-medium">Weighted Tariff</div>
+                <div class="text-lg font-bold mt-1" id="kpi-tariff-badge">₹0.00 / kWh</div>
+                <div class="text-[11px] text-[var(--text-secondary)] mt-0.5">On-bill offset</div>
+              </div>
+              <div class="surface-subtle rounded-2xl p-4">
+                <div class="text-[11px] text-[var(--text-secondary)] font-medium">Target XIRR</div>
+                <div class="text-lg font-bold text-sky-400 mt-1" id="kpi-xirr-sub">0.00%</div>
+                <div class="text-[11px] text-[var(--text-secondary)] mt-0.5">75% P90 Floor</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-7 surface-card rounded-3xl p-5 flex flex-col justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h2 class="text-sm sm:text-base font-bold">Seasonal Monthly Forecast (Year 1)</h2>
+                <p class="text-xs text-[var(--text-secondary)]">Expected generation adjusted for seasonal solar curve</p>
+              </div>
+              <div class="flex items-center gap-1 p-1 rounded-xl surface-subtle">
+                <button id="seasonalMetric-credits" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-500 text-slate-950 transition">₹ Credits</button>
+                <button id="seasonalMetric-kwh" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-[var(--text-secondary)] transition">kWh</button>
+              </div>
+            </div>
+            <div class="relative h-64 w-full"><canvas id="seasonalChart"></canvas></div>
+            <div class="mt-3 pt-3 border-t border-[var(--border-hairline)] flex flex-wrap justify-between text-xs text-[var(--text-secondary)] gap-2">
+              <span id="seasonal-peak-note">Peak: —</span>
+              <span id="seasonal-low-note">Low: —</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 surface-card rounded-3xl p-5 flex flex-col justify-between">
+            <div class="mb-4">
+              <h2 class="text-sm sm:text-base font-bold">Utility Bill Savings (Actual)</h2>
+              <p class="text-xs text-[var(--text-secondary)]">Credits applied vs. net UPI paid</p>
+            </div>
+            <div class="relative h-56 w-full"><canvas id="realizedBillsChart"></canvas></div>
+          </div>
+        </div>
+
+        <div id="project-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      </section>
+
+      <!-- ==================== TAB 2: BILLS & CREDITS ==================== -->
+      <section id="view-bills" class="space-y-5 hidden">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div class="surface-card rounded-2xl p-4"><div class="text-[11px] text-[var(--text-secondary)]">Total Billed</div><div class="text-xl sm:text-2xl font-extrabold mt-1" id="ledger-total-bill">₹0.00</div></div>
+          <div class="surface-card rounded-2xl p-4"><div class="text-[11px] text-[var(--text-secondary)]">Credits Redeemed</div><div class="text-xl sm:text-2xl font-extrabold text-emerald-400 mt-1" id="ledger-total-saved">₹0.00</div></div>
+          <div class="surface-card rounded-2xl p-4"><div class="text-[11px] text-[var(--text-secondary)]">Net Paid</div><div class="text-xl sm:text-2xl font-extrabold text-sky-400 mt-1" id="ledger-total-paid">₹0.00</div></div>
+          <div class="surface-card rounded-2xl p-4"><div class="text-[11px] text-[var(--text-secondary)]">Avg Bill Offset</div><div class="text-xl sm:text-2xl font-extrabold text-amber-400 mt-1" id="ledger-offset-pct">0.00%</div></div>
+        </div>
+
+        <div class="surface-card rounded-3xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div><h2 class="text-base font-bold">Utility Bill Ledger</h2><p class="text-xs text-[var(--text-secondary)]">Saved to your active session & account</p></div>
             <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/25" id="kpi-cap-share">2 Active Projects</span>
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">11.50% Target XIRR (Tax-Free)</span>
+              <button id="btn-open-log-bill" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 transition">+ Log New Bill</button>
+              <button id="btn-export-csv" class="px-3 py-2 rounded-xl text-xs font-semibold surface-subtle transition">Export CSV</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <select id="billFilter-usn" class="surface-subtle rounded-xl px-3 py-2 text-xs"><option value="all">All Service Numbers</option></select>
+            <select id="billFilter-month" class="surface-subtle rounded-xl px-3 py-2 text-xs"><option value="all">All Months</option></select>
+            <input id="billFilter-search" type="text" placeholder="Search BBPS or USN..." class="surface-subtle rounded-xl px-3 py-2 text-xs" />
+          </div>
+          <div id="bill-ledger-cards" class="md:hidden space-y-3"></div>
+          <div class="hidden md:block overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-[var(--border-hairline)] text-[var(--text-secondary)] uppercase text-[10px] tracking-wider">
+                  <th class="py-3 px-3">Paid Date</th><th class="py-3 px-3">Bill Date</th><th class="py-3 px-3">Service No.</th><th class="py-3 px-3 text-right">Bill</th><th class="py-3 px-3 text-right">Credits</th><th class="py-3 px-3 text-right">Net Paid</th><th class="py-3 px-3 text-right">Offset</th><th class="py-3 px-3">Ref / Action</th>
+                </tr>
+              </thead>
+              <tbody id="bill-ledger-tbody" class="divide-y divide-[var(--border-hairline)]"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: 15-YR SIMULATOR ==================== -->
+      <section id="view-forecast" class="space-y-5 hidden">
+        <div class="surface-card rounded-3xl p-5 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div><h2 class="text-base font-bold">15-Year Return & Early Exit Simulator</h2><p class="text-xs text-[var(--text-secondary)]">1% annual degradation • Schedule 2 & 3 modeling</p></div>
+            <select id="simProj-select" class="surface-subtle rounded-xl px-3 py-2 text-xs font-medium"></select>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 surface-subtle rounded-2xl p-4">
+            <div>
+              <div class="flex justify-between text-xs mb-1.5"><span class="text-[var(--text-secondary)]">Exit Year:</span><span id="exit-year-label" class="text-amber-400 font-bold">Year 1</span></div>
+              <input id="exit-year-slider" type="range" min="1" max="15" step="1" value="1" class="w-full" />
             </div>
             <div>
-              <div class="text-xs font-medium text-[var(--text-secondary)] uppercase tracking-wider">Total Capital Deployed (Incl. 18% IGST)</div>
-              <div class="flex items-baseline gap-3 mt-1">
-                <span class="text-3xl sm:text-4xl font-extrabold tracking-tight" id="kpi-invested">₹33,006.96</span>
-                <span class="text-sm font-bold text-amber-400" id="kpi-capacity">666 W</span>
+              <div class="flex justify-between text-xs mb-1.5"><span class="text-[var(--text-secondary)]">Confidence:</span><span id="prod-mode-label" class="text-emerald-400 font-bold">P90 (100%)</span></div>
+              <div class="flex gap-2">
+                <button id="prodMode-p90" class="flex-1 py-1.5 px-2.5 rounded-xl text-xs font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">P90 (100%)</button>
+                <button id="prodMode-secured" class="flex-1 py-1.5 px-2.5 rounded-xl text-xs font-semibold surface-card text-[var(--text-secondary)]">Floor (75%)</button>
               </div>
-              <p class="text-xs text-[var(--text-secondary)] mt-1" id="kpi-invested-sub">Net Principal: ₹27,972.00 • IGST: ₹5,034.96</p>
             </div>
-            <div class="space-y-1.5 pt-1">
-              <div class="flex justify-between text-[11px] text-[var(--text-secondary)]">
-                <span><span class="inline-block w-2 h-2 rounded-full bg-amber-400 mr-1"></span>Mensa•49 (247 W • 37.1%)</span>
-                <span><span class="inline-block w-2 h-2 rounded-full bg-emerald-400 mr-1"></span>Parker•110 (419 W • 62.9%)</span>
-              </div>
-              <div class="w-full h-2.5 rounded-full bg-slate-800/80 overflow-hidden flex">
-                <div class="bg-amber-400 h-full transition-all duration-300" style="width: 37.1%"></div>
-                <div class="bg-emerald-400 h-full transition-all duration-300" style="width: 62.9%"></div>
-              </div>
+            <div class="flex items-center">
+              <label class="flex items-center gap-2.5 cursor-pointer text-xs text-[var(--text-secondary)]">
+                <input id="chk-exit-fee" type="checkbox" /><span>Deduct 2.5% Exit Fee</span>
+              </label>
             </div>
           </div>
-
-          <div class="lg:col-span-5 grid grid-cols-2 gap-3">
-            <div class="surface-subtle rounded-2xl p-4">
-              <div class="text-[11px] text-[var(--text-secondary)] font-medium">Credits Redeemed</div>
-              <div class="text-xl sm:text-2xl font-extrabold text-emerald-400 mt-1" id="kpi-redeemed">₹703.19</div>
-              <div class="text-[11px] text-[var(--text-secondary)] mt-1" id="kpi-redeemed-sub">8 bills (₹4,338 billed)</div>
-            </div>
-            <div class="surface-subtle rounded-2xl p-4">
-              <div class="text-[11px] text-[var(--text-secondary)] font-medium">Est. Yr-1 Credits</div>
-              <div class="text-xl sm:text-2xl font-extrabold text-amber-400 mt-1" id="kpi-yr1-credits">₹4,782.42</div>
-              <div class="text-[11px] text-[var(--text-secondary)] mt-1" id="kpi-yr1-units">~849.6 kWh/yr</div>
-            </div>
-            <div class="surface-subtle rounded-2xl p-4">
-              <div class="text-[11px] text-[var(--text-secondary)] font-medium">Weighted Tariff</div>
-              <div class="text-lg font-bold mt-1" id="kpi-tariff-badge">₹5.63 / kWh</div>
-              <div class="text-[11px] text-[var(--text-secondary)] mt-0.5">On-bill offset</div>
-            </div>
-            <div class="surface-subtle rounded-2xl p-4">
-              <div class="text-[11px] text-[var(--text-secondary)] font-medium">12-Mo Calc XIRR</div>
-              <div class="text-lg font-bold text-sky-400 mt-1" id="kpi-xirr-sub">11.61%</div>
-              <div class="text-[11px] text-[var(--text-secondary)] mt-0.5">75% P90 Floor</div>
-            </div>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="surface-subtle rounded-2xl p-4"><div class="text-[11px] text-[var(--text-secondary)]">Cumulative Credits</div><div class="text-lg sm:text-xl font-extrabold text-emerald-400 mt-1" id="sim-out-credits">₹0.00</div><div class="text-[10px] text-[var(--text-secondary)] mt-0.5" id="sim-out-units">0 kWh</div></div>
+            <div class="surface-subtle rounded-2xl p-4"><div class="text-[11px] text-[var(--text-secondary)]">Buy-Back Value</div><div class="text-lg sm:text-xl font-extrabold text-sky-400 mt-1" id="sim-out-buyback">₹0.00</div><div class="text-[10px] text-[var(--text-secondary)] mt-0.5" id="sim-out-buyback-sub">Gross refund</div></div>
+            <div class="surface-subtle rounded-2xl p-4"><div class="text-[11px] text-[var(--text-secondary)]">Total Exit Value</div><div class="text-lg sm:text-xl font-extrabold text-amber-400 mt-1" id="sim-out-total">₹0.00</div><div class="text-[10px] text-[var(--text-secondary)] mt-0.5" id="sim-out-multiple">0.00x</div></div>
+            <div class="surface-subtle rounded-2xl p-4"><div class="text-[11px] text-[var(--text-secondary)]">Net Profit</div><div class="text-lg sm:text-xl font-extrabold text-emerald-400 mt-1" id="sim-out-profit">₹0.00</div><div class="text-[10px] text-[var(--text-secondary)] mt-0.5" id="sim-out-roi">0.00%</div></div>
+          </div>
+          <div class="relative h-72 w-full"><canvas id="forecastChart"></canvas></div>
+        </div>
+        <div class="surface-card rounded-3xl p-5 space-y-3">
+          <h3 class="text-sm font-bold">15-Year Schedule Breakdown</h3>
+          <div class="overflow-x-auto max-h-80">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="sticky top-0 bg-[var(--bg-card)]">
+                <tr class="border-b border-[var(--border-hairline)] text-[var(--text-secondary)] uppercase text-[10px]">
+                  <th class="py-2.5 px-3">Year</th><th class="py-2.5 px-3 text-right">P90 (kWh)</th><th class="py-2.5 px-3 text-right">Floor (kWh)</th><th class="py-2.5 px-3 text-right">Annual (₹)</th><th class="py-2.5 px-3 text-right">Cum. Credits</th><th class="py-2.5 px-3 text-right">Buy-Back</th><th class="py-2.5 px-3 text-right">Total Exit</th>
+                </tr>
+              </thead>
+              <tbody id="forecast-table-tbody" class="divide-y divide-[var(--border-hairline)]"></tbody>
+            </table>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div class="lg:col-span-7 surface-card rounded-3xl p-5 flex flex-col justify-between">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+      <!-- ==================== TAB 4: SESSION DATA.JS & DOCS ==================== -->
+      <section id="view-contracts" class="space-y-5 hidden">
+        <div class="surface-card rounded-3xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 class="text-sm sm:text-base font-bold">Seasonal Monthly Forecast (Year 1)</h2>
-              <p class="text-xs text-[var(--text-secondary)]">Expected generation adjusted for Maharashtra solar curve</p>
+              <h2 class="text-base font-bold">Active Session <code class="text-amber-400">data.js</code></h2>
+              <p class="text-xs text-[var(--text-secondary)]">Generated for your current login session. Download or import anytime.</p>
             </div>
-            <div class="flex items-center gap-1 p-1 rounded-xl surface-subtle">
-              <button id="seasonalMetric-credits" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-500 text-slate-950 transition">₹ Credits</button>
-              <button id="seasonalMetric-kwh" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-[var(--text-secondary)] transition">kWh</button>
-            </div>
-          </div>
-          <div class="relative h-64 w-full"><canvas id="seasonalChart"></canvas></div>
-          <div class="mt-3 pt-3 border-t border-[var(--border-hairline)] flex flex-wrap justify-between text-xs text-[var(--text-secondary)] gap-2">
-            <span id="seasonal-peak-note">Peak: <strong class="text-amber-400">Mar</strong></span>
-            <span id="seasonal-low-note">Monsoon Low: <strong class="text-sky-400">Jul</strong></span>
-          </div>
-        </div>
-
-        <div class="lg:col-span-5 surface-card rounded-3xl p-5 flex flex-col justify-between">
-          <div class="mb-4">
-            <h2 class="text-sm sm:text-base font-bold">TSSPDCL Bill Savings (Actual)</h2>
-            <p class="text-xs text-[var(--text-secondary)]">Credits applied vs. net UPI paid across Aug–Nov 2026</p>
-          </div>
-          <div class="relative h-56 w-full"><canvas id="realizedBillsChart"></canvas></div>
-          <div class="mt-4 pt-3 border-t border-[var(--border-hairline)] space-y-1.5 text-xs">
-            <div class="flex justify-between"><span class="text-[var(--text-secondary)]">USN 100541525:</span><span id="overview-usn1-summary" class="text-emerald-400 font-bold">₹397 / ₹397 (100% Saved)</span></div>
-            <div class="flex justify-between"><span class="text-[var(--text-secondary)]">USN 111398782:</span><span id="overview-usn2-summary" class="text-amber-400 font-bold">₹306.19 / ₹3,941 (7.77% Saved)</span></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <div class="surface-card rounded-3xl p-5 flex flex-col justify-between gap-4">
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span><h3 class="text-base font-bold">Mensa•49</h3><span class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-amber-500/15 text-amber-400">247 W</span></div>
-              <p class="text-xs text-[var(--text-secondary)] mt-1">Kothrud, Pune • Indradhanu CHS Ltd</p>
-            </div>
-            <div class="text-right"><div class="text-sm font-extrabold">₹12,241.32</div><div class="text-[11px] text-[var(--text-secondary)]">Jul 31, 2026</div></div>
-          </div>
-          <div class="grid grid-cols-3 gap-2 surface-subtle rounded-2xl p-3 text-xs">
-            <div><div class="text-[10px] text-[var(--text-secondary)]">Tariff</div><div class="font-bold text-emerald-400 mt-0.5">₹5.84/kWh</div></div>
-            <div><div class="text-[10px] text-[var(--text-secondary)]">Est. Monthly</div><div class="font-bold text-amber-400 mt-0.5">~₹150.26</div></div>
-            <div><div class="text-[10px] text-[var(--text-secondary)]">Tenure</div><div class="font-bold mt-0.5">169 Mos</div></div>
-          </div>
-          <div class="flex items-center justify-between text-xs text-[var(--text-secondary)]">
-            <span>Receipt: <strong class="text-[var(--text-primary)]">MENR260005</strong></span>
-            <span class="text-amber-400 font-semibold">PeriUrja Rooftop LLP</span>
-          </div>
-        </div>
-
-        <div class="surface-card rounded-3xl p-5 flex flex-col justify-between gap-4">
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span><h3 class="text-base font-bold">Parker•110</h3><span class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-emerald-500/15 text-emerald-400">419 W</span></div>
-              <p class="text-xs text-[var(--text-secondary)] mt-1">Ambernath, MH • Landscape Garden CHS</p>
-            </div>
-            <div class="text-right"><div class="text-sm font-extrabold">₹20,765.64</div><div class="text-[11px] text-[var(--text-secondary)]">Nov 12, 2026</div></div>
-          </div>
-          <div class="grid grid-cols-3 gap-2 surface-subtle rounded-2xl p-3 text-xs">
-            <div><div class="text-[10px] text-[var(--text-secondary)]">Tariff</div><div class="font-bold text-emerald-400 mt-0.5">₹5.51/kWh</div></div>
-            <div><div class="text-[10px] text-[var(--text-secondary)]">Est. Monthly</div><div class="font-bold text-amber-400 mt-0.5">~₹250.11</div></div>
-            <div><div class="text-[10px] text-[var(--text-secondary)]">Tenure</div><div class="font-bold mt-0.5">180 Mos</div></div>
-          </div>
-          <div class="flex items-center justify-between text-xs text-[var(--text-secondary)]">
-            <span>Receipt: <strong class="text-[var(--text-primary)]">PARR0360051</strong></span>
-            <span class="text-emerald-400 font-semibold">Periurja Solar Pvt Ltd</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="view-bills" class="space-y-5 hidden">
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div class="surface-card rounded-2xl p-4"><div class="text-[11px] text-[var(--text-secondary)]">Total Billed</div><div class="text-xl sm:text-2xl font-extrabold mt-1" id="ledger-total-bill">₹4,338.00</div></div>
-        <div class="surface-card rounded-2xl p-4"><div class="text-[11px] text-[var(--text-secondary)]">Credits Redeemed</div><div class="text-xl sm:text-2xl font-extrabold text-emerald-400 mt-1" id="ledger-total-saved">₹703.19</div></div>
-        <div class="surface-card rounded-2xl p-4"><div class="text-[11px] text-[var(--text-secondary)]">Net UPI Paid</div><div class="text-xl sm:text-2xl font-extrabold text-sky-400 mt-1" id="ledger-total-paid">₹3,634.81</div></div>
-        <div class="surface-card rounded-2xl p-4"><div class="text-[11px] text-[var(--text-secondary)]">Avg Bill Offset</div><div class="text-xl sm:text-2xl font-extrabold text-amber-400 mt-1" id="ledger-offset-pct">16.21%</div></div>
-      </div>
-
-      <div class="surface-card rounded-3xl p-5 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div><h2 class="text-base font-bold">TSSPDCL Bill Ledger</h2><p class="text-xs text-[var(--text-secondary)]">Tap + Log New Bill to record new monthly payments on your phone</p></div>
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="btn-open-log-bill" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 hover:bg-emerald-400 shadow-lg shadow-emerald-500/20 transition">+ Log New Bill</button>
-            <button id="btn-export-csv" class="px-3 py-2 rounded-xl text-xs font-semibold surface-subtle transition">Export CSV</button>
-            <button id="btn-backup-json" class="px-3 py-2 rounded-xl text-xs font-semibold surface-subtle transition">Backup</button>
-            <label class="px-3 py-2 rounded-xl text-xs font-semibold surface-subtle transition cursor-pointer">Restore<input id="input-restore-json" type="file" accept=".json" class="hidden" /></label>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          <select id="billFilter-usn" class="surface-subtle rounded-xl px-3 py-2 text-xs focus:outline-none">
-            <option value="all">All Service Numbers (2)</option>
-            <option value="100541525">USN 100541525 (C JYOTHIMAYEE)</option>
-            <option value="111398782">USN 111398782 (C JYOTHI MAYEE)</option>
-          </select>
-          <select id="billFilter-month" class="surface-subtle rounded-xl px-3 py-2 text-xs focus:outline-none"><option value="all">All Months (8 Bills)</option></select>
-          <input id="billFilter-search" type="text" placeholder="Search BBPS or Ref ID..." class="surface-subtle rounded-xl px-3 py-2 text-xs focus:outline-none" />
-        </div>
-
-        <div id="bill-ledger-cards" class="md:hidden space-y-3"></div>
-        <div class="hidden md:block overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr class="border-b border-[var(--border-hairline)] text-[var(--text-secondary)] uppercase text-[10px] tracking-wider">
-                <th class="py-3 px-3">Paid Date</th><th class="py-3 px-3">Bill Date</th><th class="py-3 px-3">Service No.</th><th class="py-3 px-3 text-right">Bill</th><th class="py-3 px-3 text-right">Credits</th><th class="py-3 px-3 text-right">Net UPI</th><th class="py-3 px-3 text-right">Offset</th><th class="py-3 px-3">BBPS / Action</th>
-              </tr>
-            </thead>
-            <tbody id="bill-ledger-tbody" class="divide-y divide-[var(--border-hairline)]"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="surface-card rounded-3xl p-5 space-y-4">
-        <div><h3 class="text-sm sm:text-base font-bold">Monthly Bill Coverage Simulator (247 W vs. 666 W)</h3><p class="text-xs text-[var(--text-secondary)]">See how adding Parker•110 increases your monthly household bill offset</p></div>
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-center">
-          <div class="space-y-4">
-            <div><div class="flex justify-between text-xs mb-1"><span class="text-[var(--text-secondary)]">USN 100541525 Bill:</span><span id="sim-bill1-val" class="text-amber-400 font-bold">₹90</span></div><input id="sim-bill1-slider" type="range" min="50" max="500" step="5" value="90" class="w-full" /></div>
-            <div><div class="flex justify-between text-xs mb-1"><span class="text-[var(--text-secondary)]">USN 111398782 Bill:</span><span id="sim-bill2-val" class="text-amber-400 font-bold">₹846</span></div><input id="sim-bill2-slider" type="range" min="300" max="2500" step="10" value="846" class="w-full" /></div>
-            <div><div class="flex justify-between text-xs mb-1"><span class="text-[var(--text-secondary)]">Season:</span><span id="sim-season-label" class="text-emerald-400 font-bold">Annual Average</span></div>
-              <select id="sim-season-select" class="w-full surface-subtle rounded-xl px-3 py-2 text-xs">
-                <option value="avg">Annual Average (~₹398.54/mo)</option>
-                <option value="peak">Peak Summer — Mar (~₹508.66/mo)</option>
-                <option value="nov">November (~₹396.38/mo)</option>
-                <option value="monsoon">Monsoon Low — Jul (~₹272.42/mo)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="surface-subtle rounded-2xl p-4 space-y-2 text-xs">
-              <div class="text-[11px] font-bold text-[var(--text-secondary)] uppercase">Before (Mensa•49 • 247 W)</div>
-              <div class="flex justify-between"><span class="text-[var(--text-secondary)]">Total Bill:</span><span id="sim-old-bill" class="font-semibold">₹936.00</span></div>
-              <div class="flex justify-between"><span class="text-[var(--text-secondary)]">Solar Credit:</span><span id="sim-old-credit" class="text-amber-400 font-semibold">- ₹149.58</span></div>
-              <div class="flex justify-between pt-2 border-t border-[var(--border-hairline)] items-baseline"><span class="font-semibold">Net Payable:</span><span id="sim-old-net" class="text-lg font-extrabold">₹786.42</span></div>
-              <div class="w-full bg-slate-800/60 h-2 rounded-full overflow-hidden"><div id="sim-old-bar" class="bg-amber-400 h-full" style="width: 16%"></div></div>
-              <div id="sim-old-pct" class="text-[11px] text-[var(--text-secondary)] text-right">16.0% Covered</div>
-            </div>
-            <div class="rounded-2xl p-4 space-y-2 text-xs bg-emerald-500/10 border border-emerald-500/30">
-              <div class="text-[11px] font-bold text-emerald-400 uppercase">Now (Combined • 666 W)</div>
-              <div class="flex justify-between"><span class="text-[var(--text-secondary)]">Total Bill:</span><span id="sim-new-bill" class="font-semibold">₹936.00</span></div>
-              <div class="flex justify-between"><span class="text-[var(--text-secondary)]">Solar Credit:</span><span id="sim-new-credit" class="text-emerald-400 font-semibold">- ₹398.54</span></div>
-              <div class="flex justify-between pt-2 border-t border-emerald-500/20 items-baseline"><span class="font-semibold">Net Payable:</span><span id="sim-new-net" class="text-lg font-extrabold text-emerald-400">₹537.46</span></div>
-              <div class="w-full bg-slate-800/60 h-2 rounded-full overflow-hidden"><div id="sim-new-bar" class="bg-emerald-400 h-full" style="width: 42.6%"></div></div>
-              <div id="sim-new-pct" class="text-[11px] text-emerald-400 text-right">42.6% Covered</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="view-forecast" class="space-y-5 hidden">
-      <div class="surface-card rounded-3xl p-5 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div><h2 class="text-base font-bold">15-Year Return & Early Exit Simulator</h2><p class="text-xs text-[var(--text-secondary)]">Schedule 2 Buy-Back + Schedule 3 Secured Floor (1% annual degradation)</p></div>
-          <select id="simProj-select" class="surface-subtle rounded-xl px-3 py-2 text-xs font-medium">
-            <option value="combined">Combined Portfolio (666 W)</option>
-            <option value="mensa_actual">Mensa•49 (247 W)</option>
-            <option value="parker_actual">Parker•110 (419 W)</option>
-            <option value="mensa_1kw">Mensa•49 Benchmark (1 kW)</option>
-            <option value="parker_1kw">Parker•110 Benchmark (1 kW)</option>
-          </select>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 surface-subtle rounded-2xl p-4">
-          <div>
-            <div class="flex justify-between text-xs mb-1.5"><span class="text-[var(--text-secondary)]">Exit Year:</span><span id="exit-year-label" class="text-amber-400 font-bold">Year 1 (12 Mos)</span></div>
-            <input id="exit-year-slider" type="range" min="1" max="15" step="1" value="1" class="w-full" />
-            <div class="flex justify-between text-[10px] text-[var(--text-secondary)] mt-1"><span>Yr 1</span><span>Yr 5</span><span>Yr 10</span><span>Yr 15</span></div>
-          </div>
-          <div>
-            <div class="flex justify-between text-xs mb-1.5"><span class="text-[var(--text-secondary)]">Confidence:</span><span id="prod-mode-label" class="text-emerald-400 font-bold">P90 Forecast (100%)</span></div>
             <div class="flex gap-2">
-              <button id="prodMode-p90" class="flex-1 py-1.5 px-2.5 rounded-xl text-xs font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">P90 (100%)</button>
-              <button id="prodMode-secured" class="flex-1 py-1.5 px-2.5 rounded-xl text-xs font-semibold surface-card text-[var(--text-secondary)]">Floor (75%)</button>
+              <button id="btn-download-session-js" class="px-3.5 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold">Download data.js</button>
+              <label class="px-3.5 py-2 rounded-xl surface-subtle text-xs font-semibold cursor-pointer">Import data.js / JSON<input id="session-import-file" type="file" accept=".js,.json" class="hidden" /></label>
             </div>
           </div>
-          <div class="flex items-center">
-            <label class="flex items-center gap-2.5 cursor-pointer text-xs text-[var(--text-secondary)]">
-              <input id="chk-exit-fee" type="checkbox" class="rounded bg-slate-800 border-slate-700 text-amber-500" />
-              <span>Deduct 2.5% Exit Fee (Clause 15.V)</span>
-            </label>
-          </div>
+          <pre id="session-datajs-preview" class="surface-subtle rounded-2xl p-4 text-[11px] font-mono overflow-x-auto max-h-80 text-[var(--text-secondary)]"></pre>
         </div>
+      </section>
+    </main>
 
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <div class="surface-subtle rounded-2xl p-4"><div class="text-[11px] text-[var(--text-secondary)]">Cumulative Credits</div><div class="text-lg sm:text-xl font-extrabold text-emerald-400 mt-1" id="sim-out-credits">₹4,782.42</div><div class="text-[10px] text-[var(--text-secondary)] mt-0.5" id="sim-out-units">849.57 kWh</div></div>
-          <div class="surface-subtle rounded-2xl p-4"><div class="text-[11px] text-[var(--text-secondary)]">Buy-Back Value</div><div class="text-lg sm:text-xl font-extrabold text-sky-400 mt-1" id="sim-out-buyback">₹31,175.87</div><div class="text-[10px] text-[var(--text-secondary)] mt-0.5" id="sim-out-buyback-sub">Gross exit refund</div></div>
-          <div class="surface-subtle rounded-2xl p-4"><div class="text-[11px] text-[var(--text-secondary)]">Total Exit Value</div><div class="text-lg sm:text-xl font-extrabold text-amber-400 mt-1" id="sim-out-total">₹35,958.29</div><div class="text-[10px] text-[var(--text-secondary)] mt-0.5" id="sim-out-multiple">1.09x invested</div></div>
-          <div class="surface-subtle rounded-2xl p-4"><div class="text-[11px] text-[var(--text-secondary)]">Net Profit</div><div class="text-lg sm:text-xl font-extrabold text-emerald-400 mt-1" id="sim-out-profit">+₹2,951.33</div><div class="text-[10px] text-[var(--text-secondary)] mt-0.5" id="sim-out-roi">+8.94% return</div></div>
-        </div>
+    <!-- Mobile Bottom Navigation -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-[var(--border-hairline)] backdrop-blur-xl bg-[var(--bg-canvas)]/90 px-2 py-1.5 flex justify-around items-center">
+      <button data-tab="overview" class="mobile-tab active flex flex-col items-center gap-0.5 py-1 px-3 text-[11px] font-semibold text-[var(--text-secondary)]">Overview</button>
+      <button data-tab="bills" class="mobile-tab flex flex-col items-center gap-0.5 py-1 px-3 text-[11px] font-semibold text-[var(--text-secondary)]">Bills</button>
+      <button data-tab="forecast" class="mobile-tab flex flex-col items-center gap-0.5 py-1 px-3 text-[11px] font-semibold text-[var(--text-secondary)]">Forecast</button>
+      <button data-tab="contracts" class="mobile-tab flex flex-col items-center gap-0.5 py-1 px-3 text-[11px] font-semibold text-[var(--text-secondary)]">data.js</button>
+    </nav>
+  </div>
 
-        <div class="relative h-72 w-full"><canvas id="forecastChart"></canvas></div>
+  <!-- Add Solar Project Modal -->
+  <div id="add-project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="surface-card rounded-3xl max-w-md w-full p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <div><h3 class="text-base font-bold">Add Solar Project</h3><p class="text-xs text-[var(--text-secondary)]">Updates your session data.js immediately</p></div>
+        <button id="btn-close-add-proj" class="text-[var(--text-secondary)] text-xl px-2">&times;</button>
       </div>
-
-      <div class="surface-card rounded-3xl p-5 space-y-3">
-        <h3 class="text-sm font-bold">15-Year Schedule Breakdown</h3>
-        <div class="overflow-x-auto max-h-80">
-          <table class="w-full text-left border-collapse text-xs">
-            <thead class="sticky top-0 bg-[var(--bg-card)]">
-              <tr class="border-b border-[var(--border-hairline)] text-[var(--text-secondary)] uppercase text-[10px]">
-                <th class="py-2.5 px-3">Year</th><th class="py-2.5 px-3 text-right">P90 (kWh)</th><th class="py-2.5 px-3 text-right">Floor (kWh)</th><th class="py-2.5 px-3 text-right">Annual (₹)</th><th class="py-2.5 px-3 text-right">Cum. Credits</th><th class="py-2.5 px-3 text-right">Buy-Back</th><th class="py-2.5 px-3 text-right">Total Exit</th>
-              </tr>
-            </thead>
-            <tbody id="forecast-table-tbody" class="divide-y divide-[var(--border-hairline)]"></tbody>
-          </table>
+      <form id="form-add-project" class="space-y-3 text-xs">
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="block text-[var(--text-secondary)] mb-1">Project Name</label><input id="proj-name" type="text" required placeholder="e.g. Mensa•49" class="w-full surface-subtle rounded-xl px-3 py-2" /></div>
+          <div><label class="block text-[var(--text-secondary)] mb-1">Location</label><input id="proj-loc" type="text" required placeholder="Pune, MH" class="w-full surface-subtle rounded-xl px-3 py-2" /></div>
         </div>
-      </div>
-    </section>
-
-    <section id="view-contracts" class="space-y-5 hidden">
-      <div class="surface-card rounded-3xl p-5">
-        <h2 class="text-base font-bold mb-1">Contractual Specifications (Schedule 1)</h2>
-        <p class="text-xs text-[var(--text-secondary)] mb-4">Verified terms from your SundayGrids agreements</p>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs">
-            <thead><tr class="border-b border-[var(--border-hairline)] text-[var(--text-secondary)] uppercase text-[10px]"><th class="py-2.5 px-3">Parameter</th><th class="py-2.5 px-3 text-amber-400">Mensa•49</th><th class="py-2.5 px-3 text-emerald-400">Parker•110</th></tr></thead>
-            <tbody class="divide-y divide-[var(--border-hairline)]">
-              <tr><td class="py-2.5 px-3 text-[var(--text-secondary)]">Reserved Capacity</td><td class="py-2.5 px-3 font-semibold">247 W (0.247 kW)</td><td class="py-2.5 px-3 font-semibold">419 W (0.419 kW)</td></tr>
-              <tr><td class="py-2.5 px-3 text-[var(--text-secondary)]">Receipt / Payment ID</td><td class="py-2.5 px-3">MENR260005 (pay_TK5CtfBkFfPLrt)</td><td class="py-2.5 px-3">PARR0360051 (pay_TzJwzeyENLV1CR)</td></tr>
-              <tr><td class="py-2.5 px-3 text-[var(--text-secondary)]">Total Paid (incl. 18% IGST)</td><td class="py-2.5 px-3">₹12,241.32</td><td class="py-2.5 px-3">₹20,765.64</td></tr>
-              <tr><td class="py-2.5 px-3 text-[var(--text-secondary)]">Developer</td><td class="py-2.5 px-3">PeriUrja Rooftop LLP</td><td class="py-2.5 px-3">Periurja Solar Private Limited</td></tr>
-              <tr><td class="py-2.5 px-3 text-[var(--text-secondary)]">Host & Location</td><td class="py-2.5 px-3">Indradhanu CHS, Pune</td><td class="py-2.5 px-3">Landscape Garden CHS, Ambernath</td></tr>
-              <tr><td class="py-2.5 px-3 text-[var(--text-secondary)]">Tariff & P90</td><td class="py-2.5 px-3">₹5.84/kWh • 1,250 kWh/kW/yr</td><td class="py-2.5 px-3">₹5.51/kWh • 1,300 kWh/kW/yr</td></tr>
-              <tr><td class="py-2.5 px-3 text-[var(--text-secondary)]">Tenure & End Date</td><td class="py-2.5 px-3">169 Mos (Ends Aug 31, 2040)</td><td class="py-2.5 px-3">180 Mos (Ends Nov 30, 2041)</td></tr>
-            </tbody>
-          </table>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="block text-[var(--text-secondary)] mb-1">Capacity (Watts)</label><input id="proj-watts" type="number" min="1" required placeholder="250" class="w-full surface-subtle rounded-xl px-3 py-2" /></div>
+          <div><label class="block text-[var(--text-secondary)] mb-1">Total Invested (₹)</label><input id="proj-invested" type="number" step="0.01" min="1" required placeholder="12390" class="w-full surface-subtle rounded-xl px-3 py-2" /></div>
         </div>
-      </div>
-    </section>
-
-    <div id="log-bill-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-      <div class="surface-card rounded-3xl max-w-md w-full p-5 space-y-4 shadow-2xl">
-        <div class="flex items-center justify-between">
-          <div><h3 class="text-base font-bold">Log New TSSPDCL Bill</h3><p class="text-xs text-[var(--text-secondary)]">Saved locally on your device</p></div>
-          <button id="btn-close-log-bill" class="text-[var(--text-secondary)] hover:text-[var(--text-primary)] text-xl px-2">&times;</button>
+        <div class="grid grid-cols-3 gap-2">
+          <div><label class="block text-[var(--text-secondary)] mb-1">Tariff (₹/kWh)</label><input id="proj-tariff" type="number" step="0.01" value="5.60" required class="w-full surface-subtle rounded-xl px-3 py-2" /></div>
+          <div><label class="block text-[var(--text-secondary)] mb-1">P90 (kWh/kW)</label><input id="proj-p90" type="number" value="1250" required class="w-full surface-subtle rounded-xl px-3 py-2" /></div>
+          <div><label class="block text-[var(--text-secondary)] mb-1">Tenure (Mos)</label><input id="proj-tenure" type="number" value="180" required class="w-full surface-subtle rounded-xl px-3 py-2" /></div>
         </div>
-        <form id="form-log-bill" class="space-y-3 text-xs">
-          <div class="grid grid-cols-2 gap-3">
-            <div><label class="block text-[var(--text-secondary)] mb-1">Payment Date</label><input id="inp-paid-date" type="date" required class="w-full surface-subtle rounded-xl px-3 py-2" /></div>
-            <div><label class="block text-[var(--text-secondary)] mb-1">Bill Date</label><input id="inp-bill-date" type="date" required class="w-full surface-subtle rounded-xl px-3 py-2" /></div>
-          </div>
-          <div>
-            <label class="block text-[var(--text-secondary)] mb-1">Utility Service Number</label>
-            <select id="inp-usn" class="w-full surface-subtle rounded-xl px-3 py-2">
-              <option value="100541525">100541525 — C JYOTHIMAYEE</option>
-              <option value="111398782">111398782 — C JYOTHI MAYEE</option>
-            </select>
-          </div>
-          <div class="grid grid-cols-2 gap-3">
-            <div><label class="block text-[var(--text-secondary)] mb-1">Bill Amount (₹)</label><input id="inp-bill-amt" type="number" step="0.01" min="1" required placeholder="950.00" class="w-full surface-subtle rounded-xl px-3 py-2" /></div>
-            <div><label class="block text-[var(--text-secondary)] mb-1">Credits Used (₹)</label><input id="inp-credits-used" type="number" step="0.01" min="0" required placeholder="398.50" class="w-full surface-subtle rounded-xl px-3 py-2" /></div>
-          </div>
-          <div class="grid grid-cols-2 gap-3">
-            <div><label class="block text-[var(--text-secondary)] mb-1">BBPS ID (Optional)</label><input id="inp-bbps-id" type="text" placeholder="1YVX..." class="w-full surface-subtle rounded-xl px-3 py-2" /></div>
-            <div><label class="block text-[var(--text-secondary)] mb-1">Razorpay ID (Optional)</label><input id="inp-razorpay-id" type="text" placeholder="pay_..." class="w-full surface-subtle rounded-xl px-3 py-2" /></div>
-          </div>
-          <div class="flex justify-end gap-2 pt-2">
-            <button type="button" id="btn-cancel-log-bill" class="px-4 py-2 rounded-xl surface-subtle font-semibold">Cancel</button>
-            <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold hover:bg-emerald-400">Save Entry</button>
-          </div>
-        </form>
-      </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="btn-cancel-add-proj" class="px-4 py-2 rounded-xl surface-subtle font-semibold">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold">Add to Session</button>
+        </div>
+      </form>
     </div>
+  </div>
 
-    <div id="toast-banner" class="fixed bottom-20 md:bottom-6 right-4 z-50 hidden px-4 py-2.5 rounded-2xl bg-emerald-500 text-slate-950 text-xs font-bold shadow-xl"></div>
-  </main>
+  <!-- Log New Bill Modal -->
+  <div id="log-bill-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="surface-card rounded-3xl max-w-md w-full p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <div><h3 class="text-base font-bold">Log New Utility Bill</h3><p class="text-xs text-[var(--text-secondary)]">Saved to your active session data.js</p></div>
+        <button id="btn-close-log-bill" class="text-[var(--text-secondary)] text-xl px-2">&times;</button>
+      </div>
+      <form id="form-log-bill" class="space-y-3 text-xs">
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="block text-[var(--text-secondary)] mb-1">Payment Date</label><input id="inp-paid-date" type="date" required class="w-full surface-subtle rounded-xl px-3 py-2" /></div>
+          <div><label class="block text-[var(--text-secondary)] mb-1">Bill Date</label><input id="inp-bill-date" type="date" required class="w-full surface-subtle rounded-xl px-3 py-2" /></div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="block text-[var(--text-secondary)] mb-1">Service No. (USN)</label><input id="inp-usn" type="text" required placeholder="100541525" class="w-full surface-subtle rounded-xl px-3 py-2" /></div>
+          <div><label class="block text-[var(--text-secondary)] mb-1">Account Holder</label><input id="inp-holder" type="text" required placeholder="Your Name" class="w-full surface-subtle rounded-xl px-3 py-2" /></div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="block text-[var(--text-secondary)] mb-1">Bill Amount (₹)</label><input id="inp-bill-amt" type="number" step="0.01" min="1" required placeholder="950.00" class="w-full surface-subtle rounded-xl px-3 py-2" /></div>
+          <div><label class="block text-[var(--text-secondary)] mb-1">Credits Used (₹)</label><input id="inp-credits-used" type="number" step="0.01" min="0" required placeholder="398.50" class="w-full surface-subtle rounded-xl px-3 py-2" /></div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="btn-cancel-log-bill" class="px-4 py-2 rounded-xl surface-subtle font-semibold">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold">Save Entry</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-[var(--border-hairline)] backdrop-blur-xl bg-[var(--bg-canvas)]/90 px-2 py-1.5 flex justify-around items-center">
-    <button data-tab="overview" class="mobile-tab active flex flex-col items-center gap-0.5 py-1 px-3 text-[11px] font-semibold text-[var(--text-secondary)]">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z"/></svg>
-      <span>Overview</span>
-    </button>
-    <button data-tab="bills" class="mobile-tab flex flex-col items-center gap-0.5 py-1 px-3 text-[11px] font-semibold text-[var(--text-secondary)]">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 14.25l6-6m4.5-3.493V21.75l-3.75-1.5-3.75 1.5-3.75-1.5-3.75 1.5V4.757c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0c1.1.128 1.907 1.077 1.907 2.185Z"/></svg>
-      <span>Bills</span>
-    </button>
-    <button data-tab="forecast" class="mobile-tab flex flex-col items-center gap-0.5 py-1 px-3 text-[11px] font-semibold text-[var(--text-secondary)]">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941"/></svg>
-      <span>Forecast</span>
-    </button>
-    <button data-tab="contracts" class="mobile-tab flex flex-col items-center gap-0.5 py-1 px-3 text-[11px] font-semibold text-[var(--text-secondary)]">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/></svg>
-      <span>Docs</span>
-    </button>
-  </nav>
+  <div id="toast-banner" class="fixed bottom-20 md:bottom-6 right-4 z-50 hidden px-4 py-2.5 rounded-2xl bg-emerald-500 text-slate-950 text-xs font-bold shadow-xl"></div>
 
   <script src="./data.js"></script>
   <script src="./app.js"></script>
