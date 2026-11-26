@@ -2,6 +2,10 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 
 const DEFAULT_MULTIPLIERS = [0.98, 1.05, 1.25, 1.27, 1.20, 0.90, 0.70, 0.78, 0.88, 1.02, 0.99, 0.98];
 
+// Add your Google Cloud OAuth 2.0 Web Client ID here to enable 1-click Google Sign-In
+// Authorized JavaScript origin: vamshicherala.github.io
+const GOOGLE_CLIENT_ID = '';
+
 const DEMO_PORTFOLIO = {
   user: { name: 'Demo User', email: 'demo@solartracker.app', utility: 'TSSPDCL' },
   projects: [

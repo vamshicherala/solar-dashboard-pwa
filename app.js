@@ -461,46 +461,96 @@ function switchTab(tab) {
   else renderDataJsPreview();
 }
 
+function getGoogleClientId() {
+  try {
+    const stored = localStorage.getItem('sg_google_client_id_v1');
+    if (stored) return stored.trim();
+  } catch (e) {}
+  return typeof GOOGLE_CLIENT_ID !== 'undefined' ? GOOGLE_CLIENT_ID.trim() : '';
+}
+
+function decodeJwtPayload(token) {
+  const base64Url = token.split('.')[1];
+  const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+  const jsonPayload = decodeURIComponent(atob(base64).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join(''));
+  return JSON.parse(jsonPayload);
+}
+
+function loginWithGoogleProfile(name, email) {
+  const cleanEmail = email.trim().toLowerCase();
+  const users = loadUsers();
+  let portfolio = users[cleanEmail] && users[cleanEmail].portfolio ? users[cleanEmail].portfolio : null;
+  if (!portfolio) {
+    portfolio = { user: { name: name || cleanEmail.split('@')[0], email: cleanEmail, utility: 'TSSPDCL' }, projects: [], bills: [] };
+    users[cleanEmail] = { portfolio };
+    saveUsers(users);
+  }
+  enterDashboard(portfolio);
+  showToast(`Signed in as ${portfolio.user.name} & created session data.js`);
+}
+
+function initGoogleSignIn(clientId) {
+  if (!clientId) return;
+  const gsiUrl = ['https:', '', 'accounts.google.com', 'gsi', 'client'].join('/');
+  const mount = () => {
+    if (!window.google || !window.google.accounts || !window.google.accounts.id) return;
+    window.google.accounts.id.initialize({
+      client_id: clientId,
+      callback: resp => {
+        try {
+          const payload = decodeJwtPayload(resp.credential);
+          loginWithGoogleProfile(payload.name, payload.email);
+        } catch (err) {
+          const errEl = document.getElementById('auth-error');
+          if (errEl) { errEl.textContent = 'Google Sign-In failed to verify token.'; errEl.classList.remove('hidden'); }
+        }
+      }
+    });
+    const container = document.getElementById('google-signin-btn-container');
+    if (container) {
+      container.innerHTML = '';
+      window.google.accounts.id.renderButton(container, { theme: 'outline', size: 'large', width: 320, text: 'continue_with' });
+      const fallbackBtn = document.getElementById('btn-google-signin');
+      if (fallbackBtn) fallbackBtn.classList.add('hidden');
+    }
+  };
+  if (window.google && window.google.accounts) { mount(); return; }
+  const s = document.createElement('script');
+  s.src = gsiUrl;
+  s.async = true;
+  s.defer = true;
+  s.onload = mount;
+  document.head.appendChild(s);
+}
+
 function setupAuth() {
-  const tabLogin = document.getElementById('auth-tab-login'), tabSignup = document.getElementById('auth-tab-signup');
-  const fLogin = document.getElementById('form-login'), fSignup = document.getElementById('form-signup');
   const errEl = document.getElementById('auth-error');
   const showErr = (m) => { errEl.textContent = m; errEl.classList.remove('hidden'); };
+  const setupBox = document.getElementById('google-client-setup');
 
-  tabLogin.addEventListener('click', () => {
-    tabLogin.classList.add('active'); tabSignup.classList.remove('active');
-    fLogin.classList.remove('hidden'); fSignup.classList.add('hidden'); errEl.classList.add('hidden');
-  });
-  tabSignup.addEventListener('click', () => {
-    tabSignup.classList.add('active'); tabLogin.classList.remove('active');
-    fSignup.classList.remove('hidden'); fLogin.classList.add('hidden'); errEl.classList.add('hidden');
-  });
+  const clientId = getGoogleClientId();
+  if (clientId) initGoogleSignIn(clientId);
 
-  fLogin.addEventListener('submit', async e => {
-    e.preventDefault(); errEl.classList.add('hidden');
-    const email = document.getElementById('login-email').value.trim().toLowerCase();
-    const pwHash = await hashPass(document.getElementById('login-password').value);
-    const users = loadUsers();
-    if (!users[email] || users[email].passwordHash !== pwHash) {
-      showErr('Invalid email or password. Try Create Account or Demo Account.');
-      return;
+  document.getElementById('btn-google-signin').addEventListener('click', () => {
+    const cid = getGoogleClientId();
+    if (cid) {
+      initGoogleSignIn(cid);
+      if (window.google && window.google.accounts && window.google.accounts.id) {
+        window.google.accounts.id.prompt();
+      }
+    } else {
+      setupBox.classList.toggle('hidden');
     }
-    enterDashboard(users[email].portfolio);
   });
 
-  fSignup.addEventListener('submit', async e => {
-    e.preventDefault(); errEl.classList.add('hidden');
-    const name = document.getElementById('signup-name').value.trim();
-    const email = document.getElementById('signup-email').value.trim().toLowerCase();
-    const utility = document.getElementById('signup-utility').value.trim() || 'Utility';
-    const pwHash = await hashPass(document.getElementById('signup-password').value);
-    const users = loadUsers();
-    if (users[email]) { showErr('Account already exists. Please Sign In.'); return; }
-    const newPortfolio = { user: { name, email, utility }, projects: [], bills: [] };
-    users[email] = { passwordHash: pwHash, portfolio: newPortfolio };
-    saveUsers(users);
-    enterDashboard(newPortfolio);
-    showToast('Account created & session data.js initialized!');
+  document.getElementById('btn-save-google-id').addEventListener('click', () => {
+    const val = document.getElementById('inp-google-client-id').value.trim();
+    if (!val) { showErr('Please enter a valid Google OAuth Client ID.'); return; }
+    errEl.classList.add('hidden');
+    try { localStorage.setItem('sg_google_client_id_v1', val); } catch (e) {}
+    setupBox.classList.add('hidden');
+    initGoogleSignIn(val);
+    showToast('Google Sign-In configured!');
   });
 
   document.getElementById('btn-demo-login').addEventListener('click', () => {
