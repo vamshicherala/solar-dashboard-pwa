@@ -4,7 +4,7 @@ const DEFAULT_MULTIPLIERS = [0.98, 1.05, 1.25, 1.27, 1.20, 0.90, 0.70, 0.78, 0.8
 
 // Add your Google Cloud OAuth 2.0 Web Client ID here to enable 1-click Google Sign-In
 // Authorized JavaScript origin: vamshicherala.github.io
-const GOOGLE_CLIENT_ID = '';
+const GOOGLE_CLIENT_ID = '719392822228-7s5li9uc14tk077s070ulv1jaqbd02a0.apps.googleusercontent.com';
 
 const DEMO_PORTFOLIO = {
   user: { name: 'Demo User', email: 'demo@solartracker.app', utility: 'TSSPDCL' },

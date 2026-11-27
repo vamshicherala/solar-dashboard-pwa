@@ -1,4 +1,4 @@
-const CACHE_NAME = 'solar-tracker-v6';
+const CACHE_NAME = 'solar-tracker-v7';
 const ASSETS = [
   './',
   './index.html',
